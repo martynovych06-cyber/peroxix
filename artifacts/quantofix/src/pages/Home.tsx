@@ -2,6 +2,7 @@ import React from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import StatsBar from "@/components/StatsBar";
+import TrustBar from "@/components/TrustBar";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
 import ProductInfo from "@/components/ProductInfo";
@@ -18,6 +19,7 @@ export default function Home() {
       <main className="flex-grow">
         <Hero />
         <StatsBar />
+        <TrustBar />
         <Features />
         <HowItWorks />
         <ProductInfo />

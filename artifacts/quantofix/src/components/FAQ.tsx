@@ -52,7 +52,7 @@ export default function FAQ() {
   const toggle = (idx: number) => setOpen(open === idx ? null : idx);
 
   return (
-    <section className="py-20 md:py-28 bg-white">
+    <section id="faq" className="py-20 md:py-28 bg-white">
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <motion.div
           className="text-center mb-14"

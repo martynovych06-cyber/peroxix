@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaTelegram } from 'react-icons/fa';
-import { Clock, Flame } from 'lucide-react';
+import { Clock, Flame, Star } from 'lucide-react';
 
 const PARTICLES = [
   { left: '12%', top: '22%', size: 3, dur: 4.2, delay: 0 },
@@ -26,9 +26,7 @@ function getTimeUntilMidnight() {
   };
 }
 
-function pad(n: number) {
-  return String(n).padStart(2, '0');
-}
+function pad(n: number) { return String(n).padStart(2, '0'); }
 
 export default function Hero() {
   const [time, setTime] = useState(getTimeUntilMidnight);
@@ -39,7 +37,7 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen bg-[#0a0f1e] flex flex-col overflow-hidden">
-      {/* Background glows */}
+      {/* Glows */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-blue-600/[0.18] rounded-full blur-[140px]" />
         <div className="absolute bottom-10 right-0 w-[450px] h-[450px] bg-indigo-600/[0.12] rounded-full blur-[100px]" />
@@ -48,9 +46,7 @@ export default function Hero() {
       <div className="absolute inset-0 opacity-[0.035] pointer-events-none grid-pattern" />
 
       {PARTICLES.map((p, i) => (
-        <motion.div
-          key={i}
-          className="absolute rounded-full bg-blue-400/50 pointer-events-none"
+        <motion.div key={i} className="absolute rounded-full bg-blue-400/50 pointer-events-none"
           style={{ left: p.left, top: p.top, width: p.size, height: p.size }}
           animate={{ y: [-18, 18, -18], opacity: [0.2, 0.9, 0.2] }}
           transition={{ repeat: Infinity, duration: p.dur, delay: p.delay, ease: 'easeInOut' }}
@@ -60,18 +56,24 @@ export default function Hero() {
       <div className="relative z-10 flex-1 flex flex-col justify-center max-w-6xl mx-auto w-full px-5 sm:px-8 pt-32 pb-16">
         <div className="flex flex-col md:flex-row items-center gap-10 md:gap-12 lg:gap-20">
 
-          {/* ── LEFT: Text ── */}
-          <motion.div
-            className="flex-1 min-w-0 text-center md:text-left"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
+          {/* LEFT: Text */}
+          <motion.div className="flex-1 min-w-0 text-center md:text-left"
+            initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}
           >
+            {/* Social proof */}
             <motion.div
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-300 text-xs font-semibold tracking-widest uppercase mb-6"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+              className="inline-flex items-center gap-1.5 mb-5 px-3 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/20"
+              initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
+            >
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-3 h-3 text-amber-400 fill-amber-400" />
+              ))}
+              <span className="text-amber-300 text-xs font-semibold ml-1">500+ zadowolonych klientów</span>
+            </motion.div>
+
+            <motion.div
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-300 text-xs font-semibold tracking-widest uppercase mb-5"
+              initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, delay: 0.1 }}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
               MACHEREY-NAGEL · REF 91319
@@ -88,26 +90,23 @@ export default function Hero() {
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
               <motion.a
-                href="https://t.me/peroxix"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="https://t.me/peroxix" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-base h-14 px-8 rounded-2xl transition-all shadow-xl shadow-blue-900/50"
                 data-testid="button-hero-telegram"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
               >
                 <FaTelegram className="w-5 h-5 flex-shrink-0" />
                 Zamów na Telegram
               </motion.a>
-              <a
-                href="#zalety"
+              <a href="#zalety"
                 className="inline-flex items-center justify-center gap-2 text-gray-400 hover:text-white font-medium text-sm h-14 px-6 rounded-2xl border border-white/10 hover:border-white/25 transition-all"
               >
                 Dowiedz się więcej ↓
               </a>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 mt-9 pt-9 border-t border-white/[0.08]">
+            {/* Trust stats row */}
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-5 mt-9 pt-9 border-t border-white/[0.08]">
               {[
                 { val: '15s',  label: 'Czas wyniku' },
                 { val: '95%', label: 'Dokładność' },
@@ -122,39 +121,27 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* ── RIGHT: Image + floating price chips ── */}
+          {/* RIGHT: Image + floating chips */}
           <motion.div
             className="flex-shrink-0 w-[280px] sm:w-[320px] md:w-[300px] lg:w-[360px]"
             initial={{ opacity: 0, scale: 0.88, rotate: -3 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
           >
-            {/* Float wrapper — everything moves together */}
             <motion.div
               className="relative"
               animate={{ y: [-10, 10, -10] }}
               transition={{ repeat: Infinity, duration: 6.5, ease: 'easeInOut' }}
             >
-              {/* Glow behind image */}
               <div className="absolute inset-0 bg-blue-500/25 rounded-full blur-[70px] scale-75 pointer-events-none" />
               <div className="absolute inset-0 bg-indigo-400/10 rounded-full blur-[110px] pointer-events-none" />
 
-              {/* Product image */}
-              <img
-                src="/product.png"
-                alt="QUANTOFIX Peroxide 25"
-                className="relative w-full h-auto object-contain drop-shadow-2xl"
-              />
+              <img src="/product.png" alt="QUANTOFIX Peroxide 25" className="relative w-full h-auto object-contain drop-shadow-2xl" />
 
               {/* Price chip — top right */}
               <motion.div
                 className="absolute -top-3 -right-3 md:-right-8 rounded-2xl px-4 py-2.5 text-center shadow-2xl"
-                style={{
-                  background: 'rgba(10,15,30,0.75)',
-                  backdropFilter: 'blur(16px)',
-                  WebkitBackdropFilter: 'blur(16px)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                }}
+                style={{ background: 'rgba(10,15,30,0.82)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.12)' }}
                 initial={{ opacity: 0, scale: 0.7, x: 10 }}
                 animate={{ opacity: 1, scale: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.9 }}
@@ -164,15 +151,7 @@ export default function Hero() {
                   <span className="text-orange-400 text-[10px] font-bold uppercase tracking-widest">Tylko dziś</span>
                 </div>
                 <div className="text-gray-500 text-xs line-through leading-none">199 zł</div>
-                <div
-                  className="font-bold text-2xl leading-tight"
-                  style={{
-                    background: 'linear-gradient(135deg, #ffffff 30%, #86efac)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                  }}
-                >
+                <div className="font-bold text-2xl leading-tight" style={{ background: 'linear-gradient(135deg, #ffffff 30%, #86efac)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                   149,99 zł
                 </div>
                 <div className="text-green-400/80 text-[10px] font-semibold mt-0.5">–49 zł oszczędzasz</div>
@@ -181,12 +160,7 @@ export default function Hero() {
               {/* Countdown chip — bottom left */}
               <motion.div
                 className="absolute -bottom-3 -left-3 md:-left-8 rounded-2xl px-3 py-2.5 shadow-2xl"
-                style={{
-                  background: 'rgba(10,15,30,0.75)',
-                  backdropFilter: 'blur(16px)',
-                  WebkitBackdropFilter: 'blur(16px)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                }}
+                style={{ background: 'rgba(10,15,30,0.82)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.12)' }}
                 initial={{ opacity: 0, scale: 0.7, x: -10 }}
                 animate={{ opacity: 1, scale: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 1.1 }}
@@ -196,11 +170,7 @@ export default function Hero() {
                   Oferta wygasa za
                 </div>
                 <div className="flex items-center gap-1">
-                  {[
-                    { v: pad(time.h), l: 'godz' },
-                    { v: pad(time.m), l: 'min' },
-                    { v: pad(time.s), l: 'sek' },
-                  ].map((t, i) => (
+                  {[{ v: pad(time.h), l: 'godz' }, { v: pad(time.m), l: 'min' }, { v: pad(time.s), l: 'sek' }].map((t, i) => (
                     <React.Fragment key={i}>
                       {i > 0 && <span className="text-gray-600 font-bold text-sm mb-3">:</span>}
                       <div className="flex flex-col items-center gap-0.5">
