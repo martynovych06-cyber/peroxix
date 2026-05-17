@@ -171,7 +171,7 @@ export default function Hero() {
                     <React.Fragment key={i}>
                       {i > 0 && <span className="text-white/30 font-bold text-xl leading-none mb-3.5">:</span>}
                       <div className="flex flex-col items-center gap-0.5">
-                        <span className="font-black text-2xl text-white tabular-nums leading-none drop-shadow-[0_0_12px_rgba(99,102,241,0.6)]">{t.v}</span>
+                        <span className="font-black text-2xl text-red-400 tabular-nums leading-none drop-shadow-[0_0_14px_rgba(239,68,68,0.7)]">{t.v}</span>
                         <span className="text-[9px] text-gray-500 uppercase tracking-wider">{t.l}</span>
                       </div>
                     </React.Fragment>
