@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaTelegram } from 'react-icons/fa';
+import { Flame, Clock } from 'lucide-react';
 
 const PARTICLES = [
   { left: '12%', top: '22%', size: 3, dur: 4.2, delay: 0 },
@@ -13,7 +14,41 @@ const PARTICLES = [
   { left: '92%', top: '80%', size: 3, dur: 3.6, delay: 1.0 },
 ];
 
+function getTimeUntilMidnight() {
+  const now = new Date();
+  const midnight = new Date();
+  midnight.setHours(24, 0, 0, 0);
+  const diff = midnight.getTime() - now.getTime();
+  return {
+    h: Math.floor(diff / 3_600_000),
+    m: Math.floor((diff % 3_600_000) / 60_000),
+    s: Math.floor((diff % 60_000) / 1_000),
+  };
+}
+
+function pad(n: number) {
+  return String(n).padStart(2, '0');
+}
+
+function TimeBox({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="flex flex-col items-center gap-1">
+      <span className="bg-white/10 rounded-lg px-2.5 py-1.5 font-bold text-lg text-white tabular-nums min-w-[2.4rem] text-center">
+        {value}
+      </span>
+      <span className="text-[9px] text-gray-500 uppercase tracking-wider">{label}</span>
+    </div>
+  );
+}
+
 export default function Hero() {
+  const [time, setTime] = useState(getTimeUntilMidnight);
+
+  useEffect(() => {
+    const id = setInterval(() => setTime(getTimeUntilMidnight()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <section className="relative min-h-screen bg-[#0a0f1e] flex flex-col overflow-hidden">
       {/* Background glows */}
@@ -107,7 +142,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Product image */}
+          {/* Product image + price card */}
           <motion.div
             className="flex-shrink-0 w-[260px] md:w-[340px] lg:w-[400px]"
             initial={{ opacity: 0, scale: 0.88, rotate: -3 }}
@@ -124,15 +159,65 @@ export default function Hero() {
                 animate={{ y: [-12, 12, -12] }}
                 transition={{ repeat: Infinity, duration: 6.5, ease: 'easeInOut' }}
               />
-              {/* Price badge */}
+
+              {/* Price card */}
               <motion.div
-                className="absolute top-4 right-0 md:-right-4 bg-white rounded-2xl shadow-2xl px-4 py-2.5 text-center"
-                initial={{ opacity: 0, scale: 0.7, y: -10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.9, ease: 'easeOut' }}
+                className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[92%] rounded-2xl overflow-hidden shadow-2xl"
+                style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)' }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 1.0 }}
               >
-                <div className="text-2xl font-bold text-gray-900 leading-none">89 zł</div>
-                <div className="text-[10px] text-gray-400 mt-0.5 font-medium uppercase tracking-wide">100 szt.</div>
+                <div className="px-4 py-3">
+                  {/* Badge + name */}
+                  <div className="flex items-center justify-between mb-2">
+                    <motion.div
+                      className="inline-flex items-center gap-1 bg-orange-500 text-white text-[10px] font-bold px-2 py-1 rounded-full"
+                      animate={{ scale: [1, 1.06, 1] }}
+                      transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
+                    >
+                      <Flame className="w-3 h-3" />
+                      TYLKO DZIŚ
+                    </motion.div>
+                    <span className="text-gray-400 text-[10px]">100 pasków · 🇩🇪</span>
+                  </div>
+
+                  {/* Price row */}
+                  <div className="flex items-end justify-between mb-2">
+                    <div>
+                      <div className="text-gray-500 text-xs line-through leading-none mb-0.5">199 zł</div>
+                      <div
+                        className="font-bold text-3xl leading-none"
+                        style={{
+                          background: 'linear-gradient(135deg, #ffffff, #86efac)',
+                          WebkitBackgroundClip: 'text',
+                          WebkitTextFillColor: 'transparent',
+                          backgroundClip: 'text',
+                        }}
+                      >
+                        149,99 zł
+                      </div>
+                    </div>
+                    <div className="text-green-400 text-xs font-bold bg-green-400/10 px-2 py-1 rounded-lg">
+                      –49 zł
+                    </div>
+                  </div>
+
+                  {/* Countdown */}
+                  <div className="border-t border-white/8 pt-2">
+                    <div className="flex items-center gap-1 text-gray-500 text-[10px] mb-1.5 justify-center">
+                      <Clock className="w-3 h-3" />
+                      Oferta wygasa za
+                    </div>
+                    <div className="flex items-center justify-center gap-1">
+                      <TimeBox value={pad(time.h)} label="godz" />
+                      <span className="text-gray-500 font-bold text-base pb-4">:</span>
+                      <TimeBox value={pad(time.m)} label="min" />
+                      <span className="text-gray-500 font-bold text-base pb-4">:</span>
+                      <TimeBox value={pad(time.s)} label="sek" />
+                    </div>
+                  </div>
+                </div>
               </motion.div>
             </div>
           </motion.div>
@@ -140,7 +225,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom wave: dark → white */}
-      <div className="relative z-10 bg-[#0a0f1e]">
+      <div className="relative z-10 bg-[#0a0f1e] mt-8">
         <svg
           viewBox="0 0 1440 100"
           preserveAspectRatio="none"

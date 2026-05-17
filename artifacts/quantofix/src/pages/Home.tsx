@@ -3,7 +3,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import StatsBar from "@/components/StatsBar";
 import Features from "@/components/Features";
-import DiscountBanner from "@/components/DiscountBanner";
 import HowItWorks from "@/components/HowItWorks";
 import ProductInfo from "@/components/ProductInfo";
 import Applications from "@/components/Applications";
@@ -19,7 +18,6 @@ export default function Home() {
         <Hero />
         <StatsBar />
         <Features />
-        <DiscountBanner />
         <HowItWorks />
         <ProductInfo />
         <Applications />
