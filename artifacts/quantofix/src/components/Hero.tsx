@@ -60,23 +60,21 @@ export default function Hero() {
           <motion.div className="flex-1 min-w-0 text-center md:text-left"
             initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}
           >
-            {/* Social proof */}
+            {/* Badges — stacked, fully aligned */}
             <motion.div
-              className="inline-flex items-center gap-1.5 mb-5 px-3 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/20"
+              className="flex flex-col items-center md:items-start gap-2 mb-6"
               initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
             >
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3 h-3 text-amber-400 fill-amber-400" />
-              ))}
-              <span className="text-amber-300 text-xs font-semibold ml-1">500+ zadowolonych klientów</span>
-            </motion.div>
-
-            <motion.div
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-300 text-xs font-semibold tracking-widest uppercase mb-5"
-              initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-              MACHEREY-NAGEL · REF 91319
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/20">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-3 h-3 text-amber-400 fill-amber-400" />
+                ))}
+                <span className="text-amber-300 text-xs font-semibold ml-1">500+ zadowolonych klientów</span>
+              </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-300 text-xs font-semibold tracking-widest uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse flex-shrink-0" />
+                MACHEREY-NAGEL · REF 91319
+              </div>
             </motion.div>
 
             <h1 className="font-display font-bold leading-[1.05] mb-5">
@@ -157,25 +155,24 @@ export default function Hero() {
                 <div className="text-green-400/80 text-[10px] font-semibold mt-0.5">–49 zł oszczędzasz</div>
               </motion.div>
 
-              {/* Countdown chip — bottom left */}
+              {/* Countdown — no bg, no border, pure text */}
               <motion.div
-                className="absolute -bottom-3 -left-3 md:-left-8 rounded-2xl px-3 py-2.5 shadow-2xl"
-                style={{ background: 'rgba(10,15,30,0.82)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.12)' }}
-                initial={{ opacity: 0, scale: 0.7, x: -10 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
+                className="absolute -bottom-2 -left-2 md:-left-6"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 1.1 }}
               >
-                <div className="flex items-center gap-1 text-gray-500 text-[9px] uppercase tracking-widest mb-2">
-                  <Clock className="w-2.5 h-2.5" />
-                  Oferta wygasa za
+                <div className="flex items-center gap-1 mb-1.5">
+                  <Clock className="w-3 h-3 text-orange-400/70" />
+                  <span className="text-orange-400/70 text-[10px] font-semibold uppercase tracking-widest">Oferta wygasa za</span>
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="flex items-end gap-1.5">
                   {[{ v: pad(time.h), l: 'godz' }, { v: pad(time.m), l: 'min' }, { v: pad(time.s), l: 'sek' }].map((t, i) => (
                     <React.Fragment key={i}>
-                      {i > 0 && <span className="text-gray-600 font-bold text-sm mb-3">:</span>}
+                      {i > 0 && <span className="text-white/30 font-bold text-xl leading-none mb-3.5">:</span>}
                       <div className="flex flex-col items-center gap-0.5">
-                        <span className="bg-white/[0.08] rounded-lg px-2 py-1 font-bold text-sm text-white tabular-nums min-w-[1.8rem] text-center">{t.v}</span>
-                        <span className="text-[8px] text-gray-600 uppercase tracking-wide">{t.l}</span>
+                        <span className="font-black text-2xl text-white tabular-nums leading-none drop-shadow-[0_0_12px_rgba(99,102,241,0.6)]">{t.v}</span>
+                        <span className="text-[9px] text-gray-500 uppercase tracking-wider">{t.l}</span>
                       </div>
                     </React.Fragment>
                   ))}
