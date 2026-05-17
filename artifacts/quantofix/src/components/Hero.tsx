@@ -15,15 +15,26 @@ const PARTICLES = [
 ];
 
 const STOCK_START = 7;
-const STOCK_INTERVAL_MS = 4 * 60 * 1000; // decrement every 4 min
+const STOCK_INTERVAL_MS = 4 * 60 * 1000;
+
+function randViewers() { return 8 + Math.floor(Math.random() * 16); }
 
 export default function Hero() {
   const [stock, setStock] = useState(STOCK_START);
+  const [viewers, setViewers] = useState(randViewers());
+
   useEffect(() => {
-    const id = setInterval(() => {
+    const stockId = setInterval(() => {
       setStock(s => (s > 2 ? s - 1 : s));
     }, STOCK_INTERVAL_MS);
-    return () => clearInterval(id);
+    const viewId = setInterval(() => {
+      setViewers(v => {
+        const delta = Math.random() < 0.5 ? 1 : -1;
+        const next = v + delta;
+        return next < 8 ? 9 : next > 23 ? 22 : next;
+      });
+    }, 4500);
+    return () => { clearInterval(stockId); clearInterval(viewId); };
   }, []);
 
   return (
@@ -126,6 +137,31 @@ export default function Hero() {
               <div className="absolute inset-0 bg-indigo-400/10 rounded-full blur-[110px] pointer-events-none" />
 
               <img src="/product.png" alt="QUANTOFIX Peroxide 25" className="relative w-full h-auto object-contain drop-shadow-2xl" />
+
+              {/* Viewers counter — top left of image */}
+              <motion.div
+                className="absolute -top-3 -left-2 md:-left-6 flex items-center gap-1.5"
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.8 }}
+              >
+                <span className="relative flex h-2 w-2 flex-shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+                </span>
+                <span className="text-gray-400 text-[11px] font-medium">
+                  <motion.span
+                    key={viewers}
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="text-white font-bold"
+                  >
+                    {viewers}
+                  </motion.span>
+                  {" "}osób ogląda teraz
+                </span>
+              </motion.div>
 
               {/* Stock counter — no bg, no border */}
               <motion.div
