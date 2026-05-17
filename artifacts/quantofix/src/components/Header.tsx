@@ -54,16 +54,6 @@ export default function Header() {
             ))}
           </nav>
 
-          <a
-            href="https://t.me/peroxix"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition-all shadow-lg shadow-blue-900/30 flex-shrink-0"
-          >
-            <FaTelegram className="w-4 h-4" />
-            Zamów
-          </a>
-
           <button
             className="md:hidden p-2 text-gray-300 rounded-md"
             onClick={() => setOpen(!open)}

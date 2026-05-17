@@ -7,10 +7,11 @@ import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
 import ProductInfo from "@/components/ProductInfo";
 import Applications from "@/components/Applications";
-import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
+import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
+import MobileStickyBar from "@/components/MobileStickyBar";
 
 export default function Home() {
   return (
@@ -24,11 +25,12 @@ export default function Home() {
         <HowItWorks />
         <ProductInfo />
         <Applications />
-        <Testimonials />
         <FAQ />
+        <Testimonials />
       </main>
       <Footer />
       <FloatingCTA />
+      <MobileStickyBar />
     </div>
   );
 }
