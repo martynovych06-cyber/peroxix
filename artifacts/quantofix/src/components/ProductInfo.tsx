@@ -28,34 +28,14 @@ export default function ProductInfo() {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-gray-900">O produkcie</h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div className="max-w-2xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="relative"
           >
-            <div className="rounded-3xl overflow-hidden aspect-[4/3] md:aspect-square shadow-2xl">
-              <img
-                src="/lab.png"
-                alt="QUANTOFIX w laboratorium"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-lg border border-gray-100">
-              <p className="text-xs font-bold text-gray-900">QUANTOFIX® Peroxide 25</p>
-              <p className="text-xs text-gray-500">Oryginalny produkt · MACHEREY-NAGEL Niemcy</p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.1 }}
-          >
-            <p className="text-gray-600 text-base leading-relaxed mb-8">
+            <p className="text-gray-600 text-base leading-relaxed mb-8 text-center">
               QUANTOFIX Peroxide 25 to profesjonalne paski testowe do szybkiego oznaczania stężenia
               nadtlenku wodoru. Sprawdzone w laboratoriach, przemyśle spożywczym i mleczarskim.
             </p>
