@@ -124,6 +124,16 @@ export default function Hero() {
                 animate={{ y: [-12, 12, -12] }}
                 transition={{ repeat: Infinity, duration: 6.5, ease: 'easeInOut' }}
               />
+              {/* Price badge */}
+              <motion.div
+                className="absolute top-4 right-0 md:-right-4 bg-white rounded-2xl shadow-2xl px-4 py-2.5 text-center"
+                initial={{ opacity: 0, scale: 0.7, y: -10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.9, ease: 'easeOut' }}
+              >
+                <div className="text-2xl font-bold text-gray-900 leading-none">89 zł</div>
+                <div className="text-[10px] text-gray-400 mt-0.5 font-medium uppercase tracking-wide">100 szt.</div>
+              </motion.div>
             </div>
           </motion.div>
         </div>
