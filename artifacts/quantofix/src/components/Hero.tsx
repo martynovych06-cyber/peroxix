@@ -142,84 +142,72 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Product image + price card */}
+          {/* Product image + floating price */}
           <motion.div
-            className="flex-shrink-0 w-[260px] md:w-[340px] lg:w-[400px]"
+            className="flex-shrink-0 w-[260px] md:w-[320px] lg:w-[380px]"
             initial={{ opacity: 0, scale: 0.88, rotate: -3 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
           >
-            <div className="relative">
-              <div className="absolute inset-0 bg-blue-500/25 rounded-full blur-[60px] scale-75" />
-              <div className="absolute inset-0 bg-indigo-400/10 rounded-full blur-[100px]" />
-              <motion.img
-                src="/product.png"
-                alt="QUANTOFIX Peroxide 25"
-                className="relative w-full h-auto object-contain drop-shadow-2xl"
-                animate={{ y: [-12, 12, -12] }}
-                transition={{ repeat: Infinity, duration: 6.5, ease: 'easeInOut' }}
-              />
-
-              {/* Price card */}
+            {/* This whole block floats up/down together */}
+            <motion.div
+              className="relative flex flex-col items-center"
+              animate={{ y: [-12, 12, -12] }}
+              transition={{ repeat: Infinity, duration: 6.5, ease: 'easeInOut' }}
+            >
+              {/* Price — top */}
               <motion.div
-                className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[92%] rounded-2xl overflow-hidden shadow-2xl"
-                style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)' }}
-                initial={{ opacity: 0, y: 20 }}
+                className="mb-4 flex flex-col items-center gap-1"
+                initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 1.0 }}
+                transition={{ duration: 0.6, delay: 0.9 }}
               >
-                <div className="px-4 py-3">
-                  {/* Badge + name */}
-                  <div className="flex items-center justify-between mb-2">
-                    <motion.div
-                      className="inline-flex items-center gap-1 bg-orange-500 text-white text-[10px] font-bold px-2 py-1 rounded-full"
-                      animate={{ scale: [1, 1.06, 1] }}
-                      transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-                    >
-                      <Flame className="w-3 h-3" />
-                      TYLKO DZIŚ
-                    </motion.div>
-                    <span className="text-gray-400 text-[10px]">100 pasków · 🇩🇪</span>
-                  </div>
+                <span className="text-gray-500 text-sm line-through">199 zł</span>
+                <span
+                  className="font-bold text-4xl md:text-5xl leading-none tracking-tight"
+                  style={{
+                    background: 'linear-gradient(135deg, #ffffff 40%, #86efac)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                  }}
+                >
+                  149,99 zł
+                </span>
+                <span className="text-[11px] text-gray-500 uppercase tracking-widest">za 1 szt · 100 pasków</span>
+              </motion.div>
 
-                  {/* Price row */}
-                  <div className="flex items-end justify-between mb-2">
-                    <div>
-                      <div className="text-gray-500 text-xs line-through leading-none mb-0.5">199 zł</div>
-                      <div
-                        className="font-bold text-3xl leading-none"
-                        style={{
-                          background: 'linear-gradient(135deg, #ffffff, #86efac)',
-                          WebkitBackgroundClip: 'text',
-                          WebkitTextFillColor: 'transparent',
-                          backgroundClip: 'text',
-                        }}
-                      >
-                        149,99 zł
-                      </div>
-                    </div>
-                    <div className="text-green-400 text-xs font-bold bg-green-400/10 px-2 py-1 rounded-lg">
-                      –49 zł
-                    </div>
-                  </div>
+              {/* Glow + image */}
+              <div className="relative">
+                <div className="absolute inset-0 bg-blue-500/25 rounded-full blur-[60px] scale-75" />
+                <div className="absolute inset-0 bg-indigo-400/10 rounded-full blur-[100px]" />
+                <img
+                  src="/product.png"
+                  alt="QUANTOFIX Peroxide 25"
+                  className="relative w-full h-auto object-contain drop-shadow-2xl"
+                />
+              </div>
 
-                  {/* Countdown */}
-                  <div className="border-t border-white/8 pt-2">
-                    <div className="flex items-center gap-1 text-gray-500 text-[10px] mb-1.5 justify-center">
-                      <Clock className="w-3 h-3" />
-                      Oferta wygasa za
-                    </div>
-                    <div className="flex items-center justify-center gap-1">
-                      <TimeBox value={pad(time.h)} label="godz" />
-                      <span className="text-gray-500 font-bold text-base pb-4">:</span>
-                      <TimeBox value={pad(time.m)} label="min" />
-                      <span className="text-gray-500 font-bold text-base pb-4">:</span>
-                      <TimeBox value={pad(time.s)} label="sek" />
-                    </div>
-                  </div>
+              {/* Countdown — bottom */}
+              <motion.div
+                className="mt-4 flex flex-col items-center gap-2"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 1.1 }}
+              >
+                <div className="flex items-center gap-1 text-gray-600 text-[10px] uppercase tracking-widest">
+                  <Clock className="w-3 h-3" />
+                  Oferta wygasa za
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <TimeBox value={pad(time.h)} label="godz" />
+                  <span className="text-gray-600 font-bold text-lg pb-4">:</span>
+                  <TimeBox value={pad(time.m)} label="min" />
+                  <span className="text-gray-600 font-bold text-lg pb-4">:</span>
+                  <TimeBox value={pad(time.s)} label="sek" />
                 </div>
               </motion.div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
