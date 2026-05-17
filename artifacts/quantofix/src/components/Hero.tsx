@@ -58,11 +58,11 @@ export default function Hero() {
         />
       ))}
 
-      <div className="relative z-10 flex-1 flex flex-col justify-center max-w-6xl mx-auto w-full px-5 sm:px-8 pt-32 pb-16">
-        <div className="flex flex-col md:flex-row items-center gap-10 md:gap-12 lg:gap-20">
+      <div className="relative z-10 flex-1 flex flex-col justify-center max-w-6xl mx-auto w-full px-5 sm:px-8 pt-24 md:pt-32 pb-16">
+        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12 lg:gap-20">
 
-          {/* LEFT */}
-          <motion.div className="flex-1 min-w-0 text-center md:text-left"
+          {/* LEFT — text, below image on mobile */}
+          <motion.div className="flex-1 min-w-0 text-center md:text-left order-2 md:order-1"
             initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}
           >
             {/* Badges */}
@@ -188,7 +188,7 @@ export default function Hero() {
                 Zamów na Telegram
               </motion.a>
               <a href="#zalety"
-                className="inline-flex items-center justify-center gap-2 text-gray-400 hover:text-white font-medium text-sm h-14 px-6 rounded-2xl border border-white/10 hover:border-white/25 transition-all"
+                className="hidden sm:inline-flex items-center justify-center gap-2 text-gray-400 hover:text-white font-medium text-sm h-14 px-6 rounded-2xl border border-white/10 hover:border-white/25 transition-all"
               >
                 Dowiedz się więcej ↓
               </a>
@@ -210,9 +210,9 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* RIGHT: Image */}
+          {/* RIGHT: Image — top on mobile */}
           <motion.div
-            className="flex-shrink-0 w-[280px] sm:w-[320px] md:w-[300px] lg:w-[360px]"
+            className="flex-shrink-0 w-[220px] sm:w-[280px] md:w-[300px] lg:w-[360px] order-1 md:order-2"
             initial={{ opacity: 0, scale: 0.88, rotate: -3 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
