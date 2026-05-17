@@ -12,6 +12,7 @@ import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
 import MobileStickyBar from "@/components/MobileStickyBar";
+import SocialProofToast from "@/components/SocialProofToast";
 
 export default function Home() {
   return (
@@ -31,6 +32,7 @@ export default function Home() {
       <Footer />
       <FloatingCTA />
       <MobileStickyBar />
+      <SocialProofToast />
     </div>
   );
 }
