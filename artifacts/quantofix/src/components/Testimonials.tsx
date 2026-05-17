@@ -2,12 +2,12 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const reviews = [
-  { name: "Marek W.", role: "Technolog, mleczarnia", initials: "MW", color: "#2563eb", stars: 5, text: "Używam QUANTOFIX Peroxide 25 od ponad roku w kontroli dezynfekcji. Wyniki szybkie i powtarzalne. Zamawiam regularnie przez Telegram — dostawa zawsze bez problemów." },
-  { name: "Agnieszka K.", role: "Laboratorium kontroli jakości", initials: "AK", color: "#7c3aed", stars: 5, text: "Najlepsze paski testowe do H₂O₂ jakie testowałam. Precyzja jest znakomita, a prostota obsługi sprawia że każdy pracownik może je stosować bez szkolenia." },
-  { name: "Tomasz R.", role: "Właściciel zakładu kosmetycznego", initials: "TR", color: "#0891b2", stars: 5, text: "Oryginalny produkt MACHEREY-NAGEL w dobrej cenie. Kontakt przez Telegram szybki, odpowiedź w kilka godzin. Polecam każdemu kto potrzebuje rzetelnych testów." },
-  { name: "Katarzyna M.", role: "Inspektor sanitarny", initials: "KM", color: "#059669", stars: 5, text: "Stosujemy te paski do kontroli procesów dezynfekcji w placówkach medycznych. Wyniki zgodne z metodami referencyjnymi. Bardzo polecam." },
-  { name: "Piotr S.", role: "Akwarysta profesjonalny", initials: "PS", color: "#dc2626", stars: 5, text: "W akwarystyce morskiej precyzja pomiaru H₂O₂ jest kluczowa. Te paski dają powtarzalne wyniki w zakresie, który mnie interesuje. Super produkt." },
-  { name: "Ewa N.", role: "Technolog żywności", initials: "EN", color: "#d97706", stars: 5, text: "Szybkość i dokładność to klucz w naszej branży. 15 sekund na wynik — to robi różnicę przy codziennej kontroli jakości. Zamawiamy regularnie." },
+  { name: "Marek W.", role: "Technolog, mleczarnia", avatar: "https://i.pravatar.cc/80?img=11", stars: 5, text: "Używam QUANTOFIX Peroxide 25 od ponad roku w kontroli dezynfekcji. Wyniki szybkie i powtarzalne. Zamawiam regularnie przez Telegram — dostawa zawsze bez problemów." },
+  { name: "Agnieszka K.", role: "Laboratorium kontroli jakości", avatar: "https://i.pravatar.cc/80?img=47", stars: 5, text: "Najlepsze paski testowe do H₂O₂ jakie testowałam. Precyzja jest znakomita, a prostota obsługi sprawia że każdy pracownik może je stosować bez szkolenia." },
+  { name: "Tomasz R.", role: "Właściciel zakładu kosmetycznego", avatar: "https://i.pravatar.cc/80?img=15", stars: 5, text: "Oryginalny produkt MACHEREY-NAGEL w dobrej cenie. Kontakt przez Telegram szybki, odpowiedź w kilka godzin. Polecam każdemu kto potrzebuje rzetelnych testów." },
+  { name: "Katarzyna M.", role: "Inspektor sanitarny", avatar: "https://i.pravatar.cc/80?img=32", stars: 5, text: "Stosujemy te paski do kontroli procesów dezynfekcji w placówkach medycznych. Wyniki zgodne z metodami referencyjnymi. Bardzo polecam." },
+  { name: "Piotr S.", role: "Akwarysta profesjonalny", avatar: "https://i.pravatar.cc/80?img=8", stars: 5, text: "W akwarystyce morskiej precyzja pomiaru H₂O₂ jest kluczowa. Te paski dają powtarzalne wyniki w zakresie, który mnie interesuje. Super produkt." },
+  { name: "Ewa N.", role: "Technolog żywności", avatar: "https://i.pravatar.cc/80?img=56", stars: 5, text: "Szybkość i dokładność to klucz w naszej branży. 15 sekund na wynik — to robi różnicę przy codziennej kontroli jakości. Zamawiamy regularnie." },
 ];
 
 function Stars({ count }: { count: number }) {
@@ -63,9 +63,11 @@ export default function Testimonials() {
                   <Stars count={r.stars} />
                   <p className="text-gray-300 text-base leading-relaxed flex-1">"{r.text}"</p>
                   <div className="flex items-center gap-3 pt-4 border-t border-white/[0.08]">
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style={{ background: r.color }}>
-                      {r.initials}
-                    </div>
+                    <img
+                      src={r.avatar}
+                      alt={r.name}
+                      className="w-10 h-10 rounded-full object-cover flex-shrink-0 border-2 border-white/10"
+                    />
                     <div>
                       <div className="text-white text-sm font-semibold">{r.name}</div>
                       <div className="text-gray-500 text-xs">{r.role}</div>
