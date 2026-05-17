@@ -29,7 +29,6 @@ export default function Applications() {
               alt="QUANTOFIX zastosowania"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5">
               <span className="inline-block bg-white/15 backdrop-blur-sm border border-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full">
                 Realne zastosowanie · Przemysł & laboratorium
