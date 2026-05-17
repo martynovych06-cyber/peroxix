@@ -20,11 +20,12 @@ export default function MobileStickyBar() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
+          style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
         >
           <div
-            className="px-4 py-3 flex items-center gap-3"
+            className="px-4 pt-3 pb-3 flex items-center gap-3"
             style={{
-              background: "rgba(10,15,30,0.95)",
+              background: "rgba(10,15,30,0.97)",
               backdropFilter: "blur(20px)",
               WebkitBackdropFilter: "blur(20px)",
               borderTop: "1px solid rgba(255,255,255,0.08)",
@@ -42,7 +43,8 @@ export default function MobileStickyBar() {
               href="https://t.me/peroxix"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-shrink-0 inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-bold text-sm h-12 px-5 rounded-xl transition-all shadow-lg shadow-blue-900/50"
+              className="flex-shrink-0 inline-flex items-center gap-2 bg-blue-600 active:bg-blue-500 active:scale-95 text-white font-bold text-sm h-12 px-5 rounded-xl transition-all shadow-lg shadow-blue-900/50"
+              style={{ minHeight: 44, minWidth: 44 }}
             >
               <FaTelegram className="w-4 h-4" />
               Kup teraz

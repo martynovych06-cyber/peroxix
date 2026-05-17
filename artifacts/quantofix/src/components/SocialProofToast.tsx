@@ -46,7 +46,7 @@ export default function SocialProofToast() {
   }, []);
 
   return (
-    <div className="fixed bottom-20 left-4 z-40 md:bottom-6 pointer-events-none">
+    <div className="fixed bottom-24 left-4 z-40 md:bottom-8 pointer-events-none">
       <AnimatePresence>
         {visible && (
           <motion.div

@@ -15,13 +15,12 @@ export default function FloatingCTA() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed bottom-5 right-4 sm:right-6 z-50"
+          className="fixed bottom-5 right-4 sm:right-6 z-50 hidden md:block"
           initial={{ opacity: 0, scale: 0.7, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.7, y: 24 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
         >
-          {/* Pulsing ring */}
           <span className="absolute inset-0 rounded-2xl bg-blue-500/30 animate-ping pointer-events-none" style={{ animationDuration: '2s' }} />
           <motion.a
             href="https://t.me/peroxix"
