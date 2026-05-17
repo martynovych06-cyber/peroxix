@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaTelegram } from 'react-icons/fa';
-import { Clock, Flame, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 
 const PARTICLES = [
   { left: '12%', top: '22%', size: 3, dur: 4.2, delay: 0 },
@@ -14,24 +14,15 @@ const PARTICLES = [
   { left: '92%', top: '80%', size: 3, dur: 3.6, delay: 1.0 },
 ];
 
-function getTimeUntilMidnight() {
-  const now = new Date();
-  const midnight = new Date();
-  midnight.setHours(24, 0, 0, 0);
-  const diff = midnight.getTime() - now.getTime();
-  return {
-    h: Math.floor(diff / 3_600_000),
-    m: Math.floor((diff % 3_600_000) / 60_000),
-    s: Math.floor((diff % 60_000) / 1_000),
-  };
-}
-
-function pad(n: number) { return String(n).padStart(2, '0'); }
+const STOCK_START = 7;
+const STOCK_INTERVAL_MS = 4 * 60 * 1000; // decrement every 4 min
 
 export default function Hero() {
-  const [time, setTime] = useState(getTimeUntilMidnight);
+  const [stock, setStock] = useState(STOCK_START);
   useEffect(() => {
-    const id = setInterval(() => setTime(getTimeUntilMidnight()), 1000);
+    const id = setInterval(() => {
+      setStock(s => (s > 2 ? s - 1 : s));
+    }, STOCK_INTERVAL_MS);
     return () => clearInterval(id);
   }, []);
 
@@ -136,47 +127,31 @@ export default function Hero() {
 
               <img src="/product.png" alt="QUANTOFIX Peroxide 25" className="relative w-full h-auto object-contain drop-shadow-2xl" />
 
-              {/* Price chip — top right */}
+              {/* Stock counter — no bg, no border */}
               <motion.div
-                className="absolute -top-3 -right-3 md:-right-8 rounded-2xl px-4 py-2.5 text-center shadow-2xl"
-                style={{ background: 'rgba(10,15,30,0.82)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.12)' }}
-                initial={{ opacity: 0, scale: 0.7, x: 10 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.9 }}
-              >
-                <div className="flex items-center gap-1.5 mb-1 justify-center">
-                  <Flame className="w-3 h-3 text-orange-400" />
-                  <span className="text-orange-400 text-[10px] font-bold uppercase tracking-widest">Tylko dziś</span>
-                </div>
-                <div className="text-gray-500 text-xs line-through leading-none">199 zł</div>
-                <div className="font-bold text-2xl leading-tight" style={{ background: 'linear-gradient(135deg, #ffffff 30%, #86efac)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                  149,99 zł
-                </div>
-                <div className="text-green-400/80 text-[10px] font-semibold mt-0.5">–49 zł oszczędzasz</div>
-              </motion.div>
-
-              {/* Countdown — no bg, no border, pure text */}
-              <motion.div
-                className="absolute -bottom-2 -left-2 md:-left-6"
-                initial={{ opacity: 0, y: 8 }}
+                className="absolute -bottom-1 left-1/2 -translate-x-1/2 flex flex-col items-center"
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 1.1 }}
+                transition={{ duration: 0.6, delay: 1.0 }}
               >
-                <div className="flex items-center gap-1 mb-1.5">
-                  <Clock className="w-3 h-3 text-orange-400/70" />
-                  <span className="text-orange-400/70 text-[10px] font-semibold uppercase tracking-widest">Oferta wygasa za</span>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-70" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
+                  </span>
+                  <span className="text-red-400/80 text-[10px] font-semibold uppercase tracking-widest">Ostatnie sztuki</span>
                 </div>
-                <div className="flex items-end gap-1.5">
-                  {[{ v: pad(time.h), l: 'godz' }, { v: pad(time.m), l: 'min' }, { v: pad(time.s), l: 'sek' }].map((t, i) => (
-                    <React.Fragment key={i}>
-                      {i > 0 && <span className="text-white/30 font-bold text-xl leading-none mb-3.5">:</span>}
-                      <div className="flex flex-col items-center gap-0.5">
-                        <span className="font-black text-2xl text-red-400 tabular-nums leading-none drop-shadow-[0_0_14px_rgba(239,68,68,0.7)]">{t.v}</span>
-                        <span className="text-[9px] text-gray-500 uppercase tracking-wider">{t.l}</span>
-                      </div>
-                    </React.Fragment>
-                  ))}
-                </div>
+                <motion.div
+                  key={stock}
+                  initial={{ scale: 1.4, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.4 }}
+                  className="font-black leading-none drop-shadow-[0_0_18px_rgba(239,68,68,0.8)]"
+                  style={{ fontSize: '3rem', color: '#f87171' }}
+                >
+                  {stock}
+                </motion.div>
+                <span className="text-[10px] text-gray-500 uppercase tracking-widest -mt-0.5">sztuk zostało</span>
               </motion.div>
             </motion.div>
           </motion.div>
