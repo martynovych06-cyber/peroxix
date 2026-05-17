@@ -123,7 +123,7 @@ export default function Hero() {
               </div>
             </motion.div>
 
-            {/* Stock + progress bar */}
+            {/* Stock + progress bar + viewers */}
             <motion.div
               className="mb-6 max-w-sm mx-auto md:mx-0"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
@@ -154,6 +154,25 @@ export default function Hero() {
                   animate={{ width: `${soldPct}%` }}
                   transition={{ duration: 1.2, ease: 'easeOut', delay: 0.5 }}
                 />
+              </div>
+              {/* Viewers — inline below bar */}
+              <div className="flex items-center gap-1.5 mt-2.5 justify-center md:justify-start">
+                <span className="relative flex h-2 w-2 flex-shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+                </span>
+                <span className="text-gray-500 text-[11px]">
+                  <motion.span
+                    key={viewers}
+                    initial={{ opacity: 0, y: -3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="text-gray-300 font-semibold"
+                  >
+                    {viewers}
+                  </motion.span>
+                  {" "}osób ogląda ten produkt teraz
+                </span>
               </div>
             </motion.div>
 
@@ -200,58 +219,20 @@ export default function Hero() {
           >
             <motion.div
               className="relative"
-              animate={{ y: [-10, 10, -10] }}
-              transition={{ repeat: Infinity, duration: 6.5, ease: 'easeInOut' }}
+              animate={{
+                y: [0, -14, -6, -18, -4, -12, 0],
+                rotate: [0, 0.8, -0.4, 1.1, -0.6, 0.3, 0],
+              }}
+              transition={{
+                repeat: Infinity,
+                duration: 9,
+                ease: 'easeInOut',
+                times: [0, 0.18, 0.36, 0.54, 0.72, 0.88, 1],
+              }}
             >
               <div className="absolute inset-0 bg-blue-500/25 rounded-full blur-[70px] scale-75 pointer-events-none" />
               <div className="absolute inset-0 bg-indigo-400/10 rounded-full blur-[110px] pointer-events-none" />
-
               <img src="/product.png" alt="QUANTOFIX Peroxide 25" className="relative w-full h-auto object-contain drop-shadow-2xl" />
-
-              {/* Viewers — top left */}
-              <motion.div
-                className="absolute -top-3 -left-2 md:-left-6 flex items-center gap-1.5"
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.8 }}
-              >
-                <span className="relative flex h-2 w-2 flex-shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-                </span>
-                <span className="text-gray-400 text-[11px] font-medium">
-                  <motion.span
-                    key={viewers}
-                    initial={{ opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="text-white font-bold"
-                  >
-                    {viewers}
-                  </motion.span>
-                  {" "}osób ogląda teraz
-                </span>
-              </motion.div>
-
-              {/* Stock number — bottom center, big & clean */}
-              <motion.div
-                className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.0 }}
-              >
-                <motion.div
-                  key={stock}
-                  initial={{ scale: 1.5, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.4 }}
-                  className="font-black leading-none tabular-nums"
-                  style={{ fontSize: '4.5rem', color: '#f87171', filter: 'drop-shadow(0 0 22px rgba(239,68,68,0.75))' }}
-                >
-                  {stock}
-                </motion.div>
-                <span className="text-[11px] font-semibold text-red-400/70 uppercase tracking-widest -mt-1">sztuk zostało</span>
-              </motion.div>
             </motion.div>
           </motion.div>
 
