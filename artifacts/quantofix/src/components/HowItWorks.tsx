@@ -11,12 +11,15 @@ const steps = [
 export default function HowItWorks() {
   return (
     <div className="bg-white">
-      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="w-full block h-16 md:h-24" style={{ background: "white" }}>
-        <path d="M0,100 L0,55 C240,100 480,20 720,55 C960,90 1200,30 1440,55 L1440,100 Z" fill="#030712" />
-      </svg>
+      {/* White → Dark, no gap */}
+      <div className="-mb-px">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="w-full block h-14 md:h-20" style={{ display: 'block', background: 'white' }}>
+          <path d="M0,90 L0,50 C240,90 480,15 720,50 C960,85 1200,25 1440,50 L1440,90 Z" fill="#030712" />
+        </svg>
+      </div>
 
       <section id="jak-dziala" className="bg-[#030712] text-white py-16 md:py-20">
-        <div className="max-w-5xl mx-auto px-5">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
           <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 16 }}
@@ -29,8 +32,8 @@ export default function HowItWorks() {
           </motion.div>
 
           <div className="relative">
-            {/* Connecting line (desktop) */}
-            <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px">
+            {/* Animated connecting line — desktop only */}
+            <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px overflow-hidden">
               <motion.div
                 className="h-full"
                 style={{ background: "linear-gradient(90deg, #1d4ed8, #3b82f6, #60a5fa, #3b82f6)" }}
@@ -52,7 +55,6 @@ export default function HowItWorks() {
                   className="flex flex-col items-center text-center"
                   data-testid={`card-step-${idx}`}
                 >
-                  {/* Circle with number */}
                   <motion.div
                     className="relative w-20 h-20 rounded-full flex items-center justify-center mb-5 flex-shrink-0"
                     style={{ background: "linear-gradient(135deg, #1e3a5f, #0f172a)", border: "1px solid rgba(59,130,246,0.3)" }}
@@ -65,9 +67,8 @@ export default function HowItWorks() {
                       {s.num}
                     </div>
                   </motion.div>
-
-                  <h3 className="font-bold text-white text-base mb-1.5">{s.title}</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed max-w-[140px]">{s.desc}</p>
+                  <h3 className="font-bold text-white text-sm md:text-base mb-1.5">{s.title}</h3>
+                  <p className="text-gray-400 text-xs md:text-sm leading-relaxed max-w-[140px]">{s.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -75,9 +76,12 @@ export default function HowItWorks() {
         </div>
       </section>
 
-      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="w-full block h-16 md:h-24" style={{ background: "#030712" }}>
-        <path d="M0,100 L0,45 C240,10 480,80 720,45 C960,10 1200,70 1440,45 L1440,100 Z" fill="white" />
-      </svg>
+      {/* Dark → White, no gap */}
+      <div className="-mt-px">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="w-full block h-14 md:h-20" style={{ display: 'block', background: '#030712' }}>
+          <path d="M0,90 L0,40 C240,5 480,75 720,40 C960,5 1200,65 1440,40 L1440,90 Z" fill="white" />
+        </svg>
+      </div>
     </div>
   );
 }

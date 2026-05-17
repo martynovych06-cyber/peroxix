@@ -7,6 +7,7 @@ import HowItWorks from "@/components/HowItWorks";
 import ProductInfo from "@/components/ProductInfo";
 import Applications from "@/components/Applications";
 import Testimonials from "@/components/Testimonials";
+import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
 
@@ -22,6 +23,7 @@ export default function Home() {
         <ProductInfo />
         <Applications />
         <Testimonials />
+        <FAQ />
       </main>
       <Footer />
       <FloatingCTA />
