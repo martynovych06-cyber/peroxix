@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Dev: Quantofix",
+      "type": "shell",
+      "command": "npm run dev:quantofix",
+      "group": "build",
+      "presentation": { "reveal": "always" }
+    },
+    {
+      "label": "Deploy: Quantofix",
+      "type": "shell",
+      "command": "npm run deploy:quantofix:node",
+      "group": "none",
+      "presentation": { "reveal": "always" }
+    },
+    {
+      "label": "Format Workspace",
+      "type": "shell",
+      "command": "npm run format",
+      "group": "none",
+      "presentation": { "reveal": "silent" }
+    }
+  ]
+}

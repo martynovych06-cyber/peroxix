@@ -1,0 +1,16 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/out": true,
+    "**/.firebase": true,
+    "**/.replit-artifact": true,
+    "**/artifacts/*/node_modules": true,
+    "**/artifacts/*/dist": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/artifacts/*/node_modules": true
+  }
+}

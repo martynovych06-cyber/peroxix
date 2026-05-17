@@ -1,0 +1,47 @@
+name: CI — Build & Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build site (artifacts/quantofix)
+        run: |
+          set -e
+          cd artifacts/quantofix
+          # prefer npm for CI to avoid pnpm approval prompts; falls back to install
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+          npm run build
+
+      - name: Copy verification file if present
+        run: |
+          if [ -f ./googled234bbb90b9abf3a.html ]; then
+            mkdir -p artifacts/quantofix/dist/public
+            cp googled234bbb90b9abf3a.html artifacts/quantofix/dist/public/
+          fi
+
+      - name: Deploy to Firebase Hosting
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: |
+          if [ -z "$FIREBASE_TOKEN" ]; then
+            echo "FIREBASE_TOKEN is not set. Set repository secret FIREBASE_TOKEN.";
+            exit 1
+          fi
+          npx firebase-tools deploy --only hosting --token "$FIREBASE_TOKEN"
